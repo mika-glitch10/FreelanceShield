@@ -4,13 +4,13 @@ import {
   Check, ArrowLeft, Sparkles, Shield, HelpCircle, UserCheck,
   Send, Loader2, Star, Filter, Download, Award, FileCheck, CheckCircle
 } from 'lucide-react';
-import type { Page, RiskLevel, AnalysisResult, ClauseAnalysis, LawyerProfile, TrustCertificate, NegotiationKitItem, OutcomeSimulationItem } from '../../types';
+import type { Page, RiskLevel, AnalysisResult, ClauseAnalysis, LawyerProfile, TrustCertificate, NegotiationKitItem, OutcomeSimulationItem, PipelineResult, Decision } from '../../types';
 import { mockDocumentText } from '../../data/mockData';
 import { generateNegotiationKit, simulateOutcomes, generateCertificate, askContractQuestionStream } from '../../lib/api';
 
 interface WorkspaceProps {
   onNavigate: (page: Page) => void;
-  analysis: AnalysisResult;
+  pipeline: PipelineResult;
   contractText: string;
 }
 
@@ -42,7 +42,7 @@ function RiskBadge({ risk }: { risk: RiskLevel }) {
 // 1. Overview Tab Component
 function OverviewTab({ analysis }: { analysis: AnalysisResult }) {
   const { pass3, pass1 } = analysis;
-  const decision = pass3?.final_decision || 'NEGOTIATE';
+  const decision = (pass3?.final_decision || 'NEGOTIATE') as Decision;
   const grade = pass3?.letter_grade || 'C';
   const score = pass3?.percentage_score || 50;
   const verdict = pass3?.verdict || 'This contract is average risk.';
@@ -182,7 +182,7 @@ function ClausesTab({ clauses }: { clauses: ClauseAnalysis[] }) {
             className={`border rounded-xl overflow-hidden transition-all duration-200 ${borderStyles[clause.risk_level]}`}
           >
             <button
-              onClick={() => setExpandedId(isExpanded ? null : clause.clause_id)}
+              onClick={() => setExpandedId(isExpanded ? null : (clause.clause_id ?? null))}
               className="w-full text-left p-4 flex items-center justify-between gap-3"
             >
               <div className="flex items-center gap-3 flex-wrap">
@@ -237,18 +237,18 @@ function NegotiationKitTab({ clauses }: { clauses: ClauseAnalysis[] }) {
   const riskClauses = clauses.filter(c => c.risk_level === 'MEDIUM' || c.risk_level === 'HIGH' || c.risk_level === 'CRITICAL');
 
   const handleExpand = async (clause: ClauseAnalysis) => {
-    if (expandedId === clause.clause_id) {
+    if (clause.clause_id && expandedId === clause.clause_id) {
       setExpandedId(null);
       return;
     }
-    setExpandedId(clause.clause_id);
+    setExpandedId(clause.clause_id ?? null);
 
     // If kit not in state cache, fetch from API
-    if (!kits[clause.clause_id]) {
+    if (clause.clause_id && !kits[clause.clause_id]) {
       setLoadingId(clause.clause_id);
       try {
-        const result = await generateNegotiationKit(clause.clause_title, clause.original_text, clause.risk_level);
-        setKits(prev => ({ ...prev, [clause.clause_id]: result }));
+        const result = await generateNegotiationKit(clause.clause_title || '', clause.original_text, clause.risk_level);
+        setKits(prev => ({ ...prev, [clause.clause_id || '']: result }));
       } catch (err) {
         console.error('Failed to load negotiation kit', err);
       } finally {
@@ -281,8 +281,8 @@ function NegotiationKitTab({ clauses }: { clauses: ClauseAnalysis[] }) {
         <div className="space-y-3">
           {riskClauses.map((clause) => {
             const isExpanded = expandedId === clause.clause_id;
-            const kit = kits[clause.clause_id];
-            const isLoading = loadingId === clause.clause_id;
+            const kit = clause.clause_id ? kits[clause.clause_id] : undefined;
+            const isLoading = clause.clause_id && loadingId === clause.clause_id;
 
             return (
               <div key={clause.clause_id} className="border border-slate-800 rounded-xl overflow-hidden bg-slate-900/40">
@@ -329,7 +329,7 @@ function NegotiationKitTab({ clauses }: { clauses: ClauseAnalysis[] }) {
                         <div>
                           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1.5">Talking Points for Client</span>
                           <ul className="space-y-1.5">
-                            {kit.talking_points?.map((point, index) => (
+                            {kit.talking_points?.map((point: string, index: number) => (
                               <li key={index} className="bg-slate-900 border border-slate-800 rounded-lg p-2.5 flex items-start justify-between gap-3">
                                 <span className="text-xs text-slate-300 leading-relaxed">• {point}</span>
                                 <button
@@ -383,17 +383,17 @@ function OutcomeSimulatorTab({ clauses }: { clauses: ClauseAnalysis[] }) {
   const riskClauses = clauses.filter(c => c.risk_level === 'MEDIUM' || c.risk_level === 'HIGH' || c.risk_level === 'CRITICAL');
 
   const handleExpand = async (clause: ClauseAnalysis) => {
-    if (expandedId === clause.clause_id) {
+    if (clause.clause_id && expandedId === clause.clause_id) {
       setExpandedId(null);
       return;
     }
-    setExpandedId(clause.clause_id);
+    setExpandedId(clause.clause_id ?? null);
 
-    if (!simulations[clause.clause_id]) {
+    if (clause.clause_id && !simulations[clause.clause_id]) {
       setLoadingId(clause.clause_id);
       try {
-        const result = await simulateOutcomes(clause.clause_title, clause.original_text);
-        setSimulations(prev => ({ ...prev, [clause.clause_id]: result }));
+        const result = await simulateOutcomes(clause.clause_title || '', clause.original_text);
+        setSimulations(prev => ({ ...prev, [clause.clause_id || '']: result }));
       } catch (err) {
         console.error('Failed to simulate outcomes', err);
       } finally {
@@ -416,9 +416,9 @@ function OutcomeSimulatorTab({ clauses }: { clauses: ClauseAnalysis[] }) {
 
       <div className="space-y-3">
         {riskClauses.map((clause) => {
-          const isExpanded = expandedId === clause.clause_id;
-          const sim = simulations[clause.clause_id];
-          const isLoading = loadingId === clause.clause_id;
+          const isExpanded = clause.clause_id && expandedId === clause.clause_id;
+          const sim = clause.clause_id ? simulations[clause.clause_id] : undefined;
+          const isLoading = clause.clause_id && loadingId === clause.clause_id;
 
           return (
             <div key={clause.clause_id} className="border border-slate-800 rounded-xl overflow-hidden bg-slate-900/40">
@@ -993,15 +993,16 @@ function LawyersTab({ contractTitle, analysis }: { contractTitle: string; analys
 }
 
 // Main Workspace Component
-export default function AnalysisWorkspace({ onNavigate, analysis, contractText }: WorkspaceProps) {
+export default function AnalysisWorkspace({ onNavigate, pipeline, contractText }: WorkspaceProps) {
+  const analysis = pipeline;
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('overview');
 
   const displayText = contractText && contractText !== 'MOCK_FILE_UPLOAD' ? contractText : mockDocumentText;
   const contractTitle = analysis.pass1?.contract_type || "Freelance Service Agreement";
 
-  const highCount = analysis.pass2?.clauses.filter((f) => f.risk_level === 'HIGH').length || 0;
-  const criticalCount = analysis.pass2?.clauses.filter((f) => f.risk_level === 'CRITICAL').length || 0;
-  const medCount = analysis.pass2?.clauses.filter((f) => f.risk_level === 'MEDIUM').length || 0;
+  const highCount = analysis.pass2?.clauses?.filter((f) => f.risk_level === 'HIGH').length || 0;
+  const criticalCount = analysis.pass2?.clauses?.filter((f) => f.risk_level === 'CRITICAL').length || 0;
+  const medCount = analysis.pass2?.clauses?.filter((f) => f.risk_level === 'MEDIUM').length || 0;
 
   const tabs = [
     { id: 'overview' as WorkspaceTab, label: 'Overview', icon: FileText },
