@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import type { Page, UserSettings, PipelineResult } from './types';
 import { runPipeline } from './lib/api';
 import { mockDocumentText } from './data/mockData';
+import { useTheme } from './lib/useTheme';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import LandingPage from './components/landing/LandingPage';
@@ -21,6 +22,7 @@ interface LoadingState {
 }
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   const [currentPage, setCurrentPage] = useState<Page>('landing');
   const [loading, setLoading] = useState<LoadingState | null>(null);
   const [pipeline, setPipeline] = useState<PipelineResult | null>(null);
@@ -73,8 +75,8 @@ export default function App() {
   const isLoading = loading !== null && loading.stage !== 'error';
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col">
-      {!isLoading && <Header currentPage={currentPage} onNavigate={setCurrentPage} />}
+    <div className="min-h-screen bg-primary-app flex flex-col theme-transition">
+      {!isLoading && <Header currentPage={currentPage} onNavigate={setCurrentPage} theme={theme} onToggleTheme={toggleTheme} />}
 
       <main className="flex-1">
         {loading ? (
