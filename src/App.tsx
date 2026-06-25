@@ -98,8 +98,7 @@ export default function App() {
   const isLoading = loading !== null && loading.stage !== 'error';
 
   return (
-<<<<<<< HEAD
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-300 relative overflow-hidden">
+    <div className="min-h-screen bg-primary-app text-primary-app flex flex-col theme-transition relative overflow-hidden">
       
       {/* Cinematic Ambient Background Glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
@@ -108,10 +107,6 @@ export default function App() {
         {/* Glow 2 */}
         <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-cyan-400/5 dark:bg-cyan-500/5 blur-[130px] ambient-glow-2" />
       </div>
-=======
-    <div className="min-h-screen bg-primary-app flex flex-col theme-transition">
-      {!isLoading && <Header currentPage={currentPage} onNavigate={setCurrentPage} theme={theme} onToggleTheme={toggleTheme} />}
->>>>>>> 814b7c6f19f46ac9fc72c66f484b2b66a5ff1eaa
 
       {!isLoading && (
         <Header 

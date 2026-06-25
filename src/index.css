@@ -67,16 +67,12 @@
   }
 
   body {
-<<<<<<< HEAD
-    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white antialiased transition-colors duration-300;
-=======
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.4s ease, color 0.4s ease;
->>>>>>> 814b7c6f19f46ac9fc72c66f484b2b66a5ff1eaa
   }
 
   /* Custom Scrollbars */
@@ -86,13 +82,6 @@
   }
 
   ::-webkit-scrollbar-track {
-<<<<<<< HEAD
-    @apply bg-slate-100 dark:bg-[#0b0f19] transition-colors duration-300;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-slate-300 dark:bg-slate-800 rounded-full hover:bg-slate-400 dark:hover:bg-slate-700 transition-colors;
-=======
     background: transparent;
   }
 
@@ -389,7 +378,6 @@
 
   .preserve-3d {
     transform-style: preserve-3d;
->>>>>>> 814b7c6f19f46ac9fc72c66f484b2b66a5ff1eaa
   }
 }
 
