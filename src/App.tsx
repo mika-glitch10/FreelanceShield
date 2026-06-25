@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import type { Page, UserSettings, PipelineResult } from './types';
 import { runPipeline } from './lib/api';
 import { mockDocumentText } from './data/mockData';
@@ -31,6 +31,29 @@ export default function App() {
     displayName: 'Alex Rivera',
     email: 'alex@alexrivera.design',
   });
+
+  // Theme support
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+      root.classList.remove('light');
+    } else {
+      root.classList.add('light');
+      root.classList.remove('dark');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const executePipeline = useCallback(
     (text: string, home: string, client: string) => {
@@ -73,10 +96,26 @@ export default function App() {
   const isLoading = loading !== null && loading.stage !== 'error';
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col">
-      {!isLoading && <Header currentPage={currentPage} onNavigate={setCurrentPage} />}
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-300 relative overflow-hidden">
+      
+      {/* Cinematic Ambient Background Glow */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        {/* Glow 1 */}
+        <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-400/5 dark:bg-blue-600/5 blur-[120px] ambient-glow-1" />
+        {/* Glow 2 */}
+        <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-cyan-400/5 dark:bg-cyan-500/5 blur-[130px] ambient-glow-2" />
+      </div>
 
-      <main className="flex-1">
+      {!isLoading && (
+        <Header 
+          currentPage={currentPage} 
+          onNavigate={setCurrentPage} 
+          theme={theme} 
+          onToggleTheme={toggleTheme} 
+        />
+      )}
+
+      <main className="flex-1 z-10 relative">
         {loading ? (
           <PipelineProgress stage={loading.stage} error={loading.error} onRetry={handleRetry} />
         ) : currentPage === 'landing' ? (
