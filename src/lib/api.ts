@@ -390,7 +390,7 @@ export async function askContractQuestionStream(
   question: string,
   history: { role: 'user' | 'assistant'; content: string }[],
   onChunk: (text: string) => void,
-  onError?: (err: any) => void
+  _onError?: (err: any) => void
 ): Promise<void> {
   try {
     const response = await fetch(`${SUPABASE_URL}/functions/v1/analyze-contract/ask`, {

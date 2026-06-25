@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import type { Page, UserSettings, PipelineResult } from './types';
 import { runPipeline } from './lib/api';
 import { mockDocumentText } from './data/mockData';
@@ -30,32 +30,7 @@ export default function App() {
   const [settings, setSettings] = useState<UserSettings>({
     homeJurisdiction: 'california',
     clientJurisdiction: 'new_york',
-    displayName: 'Alex Rivera',
-    email: 'alex@alexrivera.design',
   });
-
-  // Theme support
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    const saved = localStorage.getItem('theme');
-    if (saved === 'dark' || saved === 'light') return saved;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.classList.remove('light');
-    } else {
-      root.classList.add('light');
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }, []);
 
   const executePipeline = useCallback(
     (text: string, home: string, client: string) => {
@@ -126,8 +101,6 @@ export default function App() {
           <Dashboard
             onStartAnalysis={handleStartAnalysis}
             onNavigate={setCurrentPage}
-            homeJurisdiction={settings.homeJurisdiction}
-            clientJurisdiction={settings.clientJurisdiction}
           />
         ) : currentPage === 'workspace' ? (
           pipeline ? (

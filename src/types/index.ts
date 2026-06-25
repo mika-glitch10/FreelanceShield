@@ -1,4 +1,4 @@
-export type Page = 'landing' | 'dashboard' | 'workspace' | 'settings' | 'lawyers';
+export type Page = 'landing' | 'dashboard' | 'workspace' | 'settings';
 
 export type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 
@@ -164,8 +164,6 @@ export type Jurisdiction =
 export interface UserSettings {
   homeJurisdiction: Jurisdiction;
   clientJurisdiction: Jurisdiction;
-  displayName: string;
-  email: string;
 }
 
 export type LoadingStage =
