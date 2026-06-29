@@ -34,7 +34,7 @@ This project is configured as a fast, type-safe Single Page Application (SPA) le
 └───> Contract AI Pipeline       ───> Supabase Edge Functions (Claude/GPT AI)
 
 🔒 Security & Data Compliance
-ContractSense isolates parsed texts inside highly secure storage structures. File text extraction and parsing routines clear out high-risk matching PII metrics, and vectors are fully localized into individual workspace boundaries inside database policies.
+FreelanceShield isolates parsed texts inside highly secure storage structures. File text extraction and parsing routines clear out high-risk matching PII metrics, and vectors are fully localized into individual workspace boundaries inside database policies.
 
 📝 Disclaimer
-ContractSense is an AI assistant analyzing documents based on algorithmic indicators. Generated content is strictly for informational and educational purposes and does not constitute formal legal advice.
+FreelanceShield is an AI assistant analyzing documents based on algorithmic indicators. Generated content is strictly for informational and educational purposes and does not constitute formal legal advice.
