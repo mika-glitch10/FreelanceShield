@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FreelanceShield</string>
+    <string name="title_activity_main">FreelanceShield</string>
+    <string name="package_name">com.mika.freelanceshield</string>
+    <string name="custom_url_scheme">com.mika.freelanceshield</string>
+</resources>
