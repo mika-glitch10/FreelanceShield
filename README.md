@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # FreelanceShield
 
 **AI-powered freelance contract risk scanner, plain-language clause explainer, and negotiation advisor.**
@@ -265,9 +264,7 @@ FreelanceShield/
    ```
 3. Commit your changes and open a pull request with a clear description of what changed and why.
 
-### License
 
-No `LICENSE` file is currently included in this repository (`package.json` is marked `"private": true`). Add a `LICENSE` file (for example, MIT) before distributing or accepting external open-source contributions.
 =======
 # FreelanceShield 📄⚖️
 
@@ -309,4 +306,4 @@ FreelanceShield isolates parsed texts inside highly secure storage structures. F
 
 📝 Disclaimer
 FreelanceShield is an AI assistant analyzing documents based on algorithmic indicators. Generated content is strictly for informational and educational purposes and does not constitute formal legal advice.
->>>>>>> 6809aab67c078f77b5b5fd32a818cc2b46cd1208
+
